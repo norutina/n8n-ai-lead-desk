@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Форма заявки, демо</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b0b0c;color:#f2f2f2;font:16px/1.45 Inter,system-ui,sans-serif}
+  main{width:100%;max-width:420px}
+  h1{font-size:34px;line-height:1.08;letter-spacing:-.035em;margin:0 0 8px}
+  p{margin:0 0 24px;color:#9a9aa0}
+  label{display:block;font-weight:600;font-size:14px;margin:0 0 16px}
+  input,textarea{display:block;width:100%;margin-top:7px;padding:14px 15px;border:1px solid #2c2c31;border-radius:12px;background:#161618;color:inherit;font:inherit;font-weight:400}
+  textarea{min-height:112px;resize:vertical}
+  input:focus-visible,textarea:focus-visible{outline:2px solid #ff3b2f;outline-offset:1px}
+  [aria-invalid=true]{border-color:#ff6b60}
+  button{width:100%;padding:16px;border:0;border-radius:12px;background:#ff3b2f;color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .trap{position:absolute;left:-9999px}
+  #out{min-height:24px;margin:16px 0 0;color:#f2f2f2}
+  #out.bad{color:#ff8a80}
+</style>
+</head>
+<body>
+<main>
+  <h1>Расскажите о задаче</h1>
+  <p>Отвечу в течение дня.</p>
+  <form novalidate>
+    <label>Имя<input name="name" autocomplete="name" maxlength="80"></label>
+    <label>Телефон, Telegram или почта<input name="contact" maxlength="120"></label>
+    <label>Что нужно сделать<textarea name="message" maxlength="1500"></textarea></label>
+    <label class="trap" aria-hidden="true">Сайт компании<input name="company_site" tabindex="-1" autocomplete="off"></label>
+    <button>Отправить</button>
+    <p id="out" role="status"></p>
+  </form>
+</main>
+<script>
+  // Put the Production URL of the "Website lead" node here
+  const ENDPOINT = 'https://your-n8n.example.com/webhook/lead-desk';
+  const TEXT = { name: 'имя', contact: 'телефон, @имя в Telegram или почту', message: 'пару слов о задаче' };
+  const form = document.querySelector('form'), out = document.querySelector('#out'), button = form.querySelector('button');
+
+  function show(text, bad = false) { out.textContent = text; out.className = bad ? 'bad' : ''; }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    for (const field of form.elements) field.removeAttribute('aria-invalid');
+    button.disabled = true;
+    show('Отправляю…');
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: 'landing' }),
+      });
+      const data = await response.json();
+      if (data.ok) {
+        form.reset();
+        show(data.repeat ? 'Добавил к вашей первой заявке.' : 'Заявка принята, скоро отвечу.');
+      } else {
+        const names = data.errors ?? [];
+        for (const name of names) form.elements[name]?.setAttribute('aria-invalid', 'true');
+        form.elements[names[0]]?.focus();
+        show(`Проверьте: ${names.map((n) => TEXT[n]).join(', ')}.`, true);
+      }
+    } catch {
+      show('Не получилось отправить. Попробуйте ещё раз, текст остался в форме.', true);
+    }
+    button.disabled = false;
+  });
+</script>
+</body>
+</html>
