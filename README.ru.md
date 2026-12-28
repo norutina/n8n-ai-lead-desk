@@ -2,7 +2,7 @@
 
 Заявки с сайта, которые не теряются. Сначала заявка сохраняется, сайт получает ответ, и только потом AI разбирает, что нужно человеку и насколько это срочно. Горячая заявка приходит в Telegram со звуком и готовым черновиком ответа. Если за 30 минут её никто не взял, она напомнит о себе.
 
-[English version](README.md) · [Портфолио: tohadev.pro](https://tohadev.pro)
+[English version](README.md) · [Портфолио Norutina](https://tohadev.pro)
 
 <img src="docs/demo.webp" width="360" alt="Заявка проходит путь от формы на сайте до Telegram">
 
@@ -64,4 +64,4 @@ npm test
 
 ---
 
-Сделал Антон, [tohadev.pro](https://tohadev.pro). Нужно что-то похожее для бизнеса? Telegram: [@tohaxV](https://t.me/tohaxV)
+Разработка [Norutina](https://tohadev.pro). Нужно что-то похожее для бизнеса? Telegram: [@tohaxV](https://t.me/tohaxV), почта: [norutinadev@gmail.com](mailto:norutinadev@gmail.com)

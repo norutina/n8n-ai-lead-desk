@@ -2,7 +2,7 @@
 
 Website leads that never get lost. The workflow saves a lead first, answers the site, and only then asks AI what the person needs and how urgent it is. Hot leads ring in Telegram with a ready reply draft. If nobody takes one in 30 minutes, it comes back.
 
-[Русская версия](README.ru.md) · [Portfolio: tohadev.pro](https://tohadev.pro)
+[Русская версия](README.ru.md) · [Norutina portfolio](https://tohadev.pro)
 
 <img src="docs/demo.webp" width="360" alt="A lead goes from the website form to Telegram">
 
@@ -70,4 +70,4 @@ The tests cover phone formats, repeats, scoring with and without AI, spam, HTML 
 
 ---
 
-Made by Anton, [tohadev.pro](https://tohadev.pro). Need something like this for your business? Telegram: [@tohaxV](https://t.me/tohaxV)
+Made by [Norutina](https://tohadev.pro). Need something like this for your business? Telegram: [@tohaxV](https://t.me/tohaxV), email: [norutinadev@gmail.com](mailto:norutinadev@gmail.com)
