@@ -1249,7 +1249,7 @@
         660
       ],
       "webhookId": "ebbffa8a-d5f3-4982-a99d-7954c1098ad9",
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {

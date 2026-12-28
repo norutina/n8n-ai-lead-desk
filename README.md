@@ -4,6 +4,8 @@ Website leads that never get lost. The workflow saves a lead first, answers the 
 
 [Русская версия](README.ru.md) · [Portfolio: tohadev.pro](https://tohadev.pro)
 
+<img src="docs/demo.webp" width="360" alt="A lead goes from the website form to Telegram">
+
 ![The workflow in n8n](docs/workflow.png)
 
 > My own project, not a client order. All names, contacts and leads here are demo data.
@@ -18,7 +20,7 @@ Website leads that never get lost. The workflow saves a lead first, answers the 
 | Spam or an ad | Stays in the table, nobody is disturbed |
 | The same person writes again within 24 hours | Joined to the first lead, even if the phone is typed in another format |
 | AI is down or out of credit | Plain rules score the lead, and the message says so |
-| Nobody pressed "Taken" in 30 minutes | One reminder |
+| Nobody pressed "Taken" in 30 minutes | One reminder. If Telegram did not accept it, the workflow tries again in 15 minutes |
 | A bot filled in the hidden field | It gets a quiet OK, nothing is saved |
 
 ## A real answer
